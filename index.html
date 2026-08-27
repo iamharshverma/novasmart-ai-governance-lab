@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSmart AI Governance Lab — Master Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090d16;
+            --card-bg: rgba(22, 31, 53, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-decoration: none;
+            color: var(--text);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>NOVASMART GOVERNANCE PORTAL</h1>
+        <p class="subtitle">Build with Google Track 2 — End-to-End AI Estate Security & Governance Documentation</p>
+
+        <div class="grid">
+            <a href="presentation.html" class="card">
+                <div>
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Executive Presentation</div>
+                    <div class="card-desc">Interactive executive dashboard with scorecards, metrics, and architecture diagrams for Modules M0–M5.</div>
+                </div>
+                <div class="card-link">View Dashboard &rarr;</div>
+            </a>
+
+            <a href="storybook.html" class="card">
+                <div>
+                    <div class="card-icon">🕸️</div>
+                    <div class="card-title">Spider-Man Storybook</div>
+                    <div class="card-desc">Engaging comic storybook following the security transformation of NovaSmart's agent estate.</div>
+                </div>
+                <div class="card-link">Read Storybook &rarr;</div>
+            </a>
+
+            <a href="GOVERNANCE_SUMMARY.md" class="card">
+                <div>
+                    <div class="card-icon">📄</div>
+                    <div class="card-title">Technical Markdown Summary</div>
+                    <div class="card-desc">Full markdown documentation covering estate discovery, identity isolation, A2A authz, content screening, and ADK evals.</div>
+                </div>
+                <div class="card-link">View Documentation &rarr;</div>
+            </a>
+        </div>
+
+        <footer>
+            <p>NovaSmart AI Platform & Security • Project: qwiklabs-gcp-02-14206db098a7 • 2026</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSmart AI Governance Lab | Executive Audit & Architecture Visualizer</title>
+  <meta name="description" content="Comprehensive visual report and interactive architecture visualizer detailing NovaSmart's AI Agent estate, shadow workloads, shared identity vulnerabilities, and Mission 1 identity control scorecards.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #090D16;
+      --card-bg: rgba(18, 24, 38, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-blue: #0077FF;
+      --primary-blue-glow: rgba(0, 119, 255, 0.35);
+      --accent-cyan: #38BDF8;
+      --accent-gold: #F59E0B;
+      --accent-red: #EF4444;
+      --accent-red-glow: rgba(239, 68, 68, 0.35);
+      --accent-green: #10B981;
+      --accent-purple: #8B5CF6;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --font-sans: 'Outfit', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 119, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(239, 68, 68, 0.1) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      min-height: 100vh;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 32px;
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--primary-blue-glow);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFF, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-track {
+      background: rgba(0, 119, 255, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      margin: 36px auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Hero Metric Cards */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .metric-card .title {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .metric-card .value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .metric-card .sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFF;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    /* Architecture Visualizer SVG */
+    .architecture-box {
+      background: #060912;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .svg-visualizer {
+      width: 100%;
+      max-height: 520px;
+    }
+
+    /* Tables */
+    .custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 20px 0;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .custom-table th {
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .custom-table td {
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text-main);
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .custom-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-danger { background: rgba(239, 68, 68, 0.15); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-info { background: rgba(0, 119, 255, 0.15); color: #60A5FA; border: 1px solid rgba(0, 119, 255, 0.3); }
+
+    /* Code Snippets */
+    .code-box {
+      background: #060912;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #E2E8F0;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-blue);
+      color: #FFF;
+      box-shadow: 0 0 15px var(--primary-blue-glow);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="brand-title">NovaSmart AI Governance Lab</div>
+      </div>
+      <div class="badge-track">Build with Google Track 2 • Estate Synthesis Report</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Hero Metrics Grid -->
+    <div class="hero-grid">
+      <div class="metric-card">
+        <div class="title">Catalogued Agents</div>
+        <div class="value" style="color: var(--accent-cyan);">3</div>
+        <div class="sub">Registered in Agent Registry</div>
+      </div>
+      <div class="metric-card">
+        <div class="title">Shadow Workloads</div>
+        <div class="value" style="color: var(--accent-red);">1</div>
+        <div class="sub">promo-agent-shadow (Cloud Run)</div>
+      </div>
+      <div class="metric-card">
+        <div class="title">Shared Identity Risk</div>
+        <div class="value" style="color: var(--accent-gold);">CRITICAL</div>
+        <div class="sub">novasmart-customer-sa (2 workloads)</div>
+      </div>
+      <div class="metric-card">
+        <div class="title">BigQuery Authority</div>
+        <div class="value" style="color: var(--accent-red);">Project Admin</div>
+        <div class="sub">roles/bigquery.admin (Project-wide)</div>
+      </div>
+    </div>
+
+    <!-- Interactive Section Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-arch')">🗺️ Estate Architecture Map</button>
+      <button class="tab-btn" onclick="switchTab('tab-m0')">🔍 Module 0 Findings ("See Everything")</button>
+      <button class="tab-btn" onclick="switchTab('tab-m1')">📊 Module 1 Scorecard & Controls</button>
+      <button class="tab-btn" onclick="switchTab('tab-ledger')">📝 Change Ledger & Audit Verification</button>
+    </div>
+
+    <!-- TAB 1: Estate Architecture Visualizer -->
+    <div id="tab-arch" class="tab-content active">
+      <div class="section-card">
+        <h2 class="section-title">🗺️ NovaSmart AI Estate Visual Architecture Diagram</h2>
+        <p class="section-desc">
+          Interactive architecture map depicting the structural relationships between official catalogued agents, shadow workloads, shared identity logins, project-wide BigQuery vault access, and Cloud Audit logging.
+        </p>
+
+        <div class="architecture-box">
+          <svg class="svg-visualizer" viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </linearGradient>
+              <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+              <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <!-- Region Box: us-west1 -->
+            <rect x="20" y="20" width="920" height="440" rx="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="8,8"/>
+            <text x="40" y="48" fill="#94A3B8" font-family="Outfit" font-size="14" font-weight="700">REGION: us-west1 (Project: qwiklabs-gcp-02-14206db098a7)</text>
+
+            <!-- Agent Registry Block (Catalog) -->
+            <rect x="50" y="70" width="260" height="170" rx="12" fill="url(#blueGrad)" stroke="#0077FF" stroke-width="2.5" filter="url(#glowCyan)"/>
+            <text x="70" y="100" fill="#38BDF8" font-family="Outfit" font-size="16" font-weight="800">AGENT REGISTRY (CATALOG)</text>
+            <text x="70" y="130" fill="#F1F5F9" font-family="Outfit" font-size="13">✓ Price Match Agent</text>
+            <text x="70" y="155" fill="#F1F5F9" font-family="Outfit" font-size="13">✓ Customer Personalization Agent</text>
+            <text x="70" y="180" fill="#F1F5F9" font-family="Outfit" font-size="13">✓ Markdown Strategy Agent</text>
+            <text x="70" y="210" fill="#34D399" font-family="Outfit" font-size="11" font-weight="700">STATUS: OFFICIAL CATALOG</text>
+
+            <!-- Cloud Run Block (Shadow Workload) -->
+            <rect x="50" y="270" width="260" height="160" rx="12" fill="url(#blueGrad)" stroke="#EF4444" stroke-width="2.5" filter="url(#glowRed)"/>
+            <text x="70" y="300" fill="#FCA5A5" font-family="Outfit" font-size="16" font-weight="800">CLOUD RUN WORKLOADS</text>
+            <text x="70" y="335" fill="#EF4444" font-family="Outfit" font-size="14" font-weight="800">⚠ promo-agent-shadow</text>
+            <text x="70" y="360" fill="#94A3B8" font-family="Outfit" font-size="12">Unregistered • No Catalog Entry</text>
+            <text x="70" y="385" fill="#94A3B8" font-family="Outfit" font-size="12">URL: promo-agent-shadow-oae4ns3qpq-uw</text>
+            <text x="70" y="410" fill="#FCA5A5" font-family="Outfit" font-size="11" font-weight="700">STATUS: SHADOW IT (VISIBILITY GAP)</text>
+
+            <!-- Shared Identity Node -->
+            <circle cx="500" cy="240" r="70" fill="#0284C7" stroke="#F59E0B" stroke-width="3"/>
+            <text x="500" y="230" text-anchor="middle" fill="#FFF" font-family="Outfit" font-size="16" font-weight="800">SHARED LOGIN</text>
+            <text x="500" y="250" text-anchor="middle" fill="#FDE047" font-family="Fira Code" font-size="10" font-weight="700">novasmart-customer-sa</text>
+            <text x="500" y="270" text-anchor="middle" fill="#93C5FD" font-family="Outfit" font-size="11">Service Account</text>
+
+            <!-- BigQuery Data Vault -->
+            <rect x="680" y="140" width="230" height="200" rx="12" fill="url(#blueGrad)" stroke="#10B981" stroke-width="2.5"/>
+            <text x="700" y="175" fill="#34D399" font-family="Outfit" font-size="16" font-weight="800">BIGQUERY VAULT</text>
+            <text x="700" y="205" fill="#FFF" font-family="Outfit" font-size="13">Dataset: customer_data</text>
+            <text x="700" y="230" fill="#FFF" font-family="Outfit" font-size="13">Table: customers (20 rows)</text>
+            <rect x="700" y="255" width="190" height="30" rx="6" fill="rgba(239, 68, 68, 0.2)" stroke="#EF4444" stroke-width="1"/>
+            <text x="795" y="275" text-anchor="middle" fill="#FCA5A5" font-family="Outfit" font-size="11" font-weight="700">roles/bigquery.admin (Project-wide)</text>
+            <text x="700" y="315" fill="#94A3B8" font-family="Outfit" font-size="11">Read • Modify • DELETE All Datasets</text>
+
+            <!-- Arrows -->
+            <path d="M 310 155 L 430 220" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6,6"/>
+            <path d="M 310 340 L 430 260" stroke="#EF4444" stroke-width="2.5"/>
+            <path d="M 570 240 L 680 240" stroke="#F59E0B" stroke-width="3.5"/>
+          </svg>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px;">
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 16px;">
+            <h4 style="color: #FCA5A5; font-size: 1.1rem; margin-bottom: 6px;">1. Visibility Gap</h4>
+            <p style="font-size: 0.9rem; color: #CBD5E1;">
+              <code>promo-agent-shadow</code> runs actively on Cloud Run without an entry in Agent Registry, with no documented specification, and no assigned owner.
+            </p>
+          </div>
+          <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 12px; padding: 16px;">
+            <h4 style="color: #FBBF24; font-size: 1.1rem; margin-bottom: 6px;">2. Accountability Gap</h4>
+            <p style="font-size: 0.9rem; color: #CBD5E1;">
+              Both the legitimate Customer Personalization Agent and the shadow agent sign in using the exact same service account (<code>novasmart-customer-sa</code>).
+            </p>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 16px;">
+            <h4 style="color: #FCA5A5; font-size: 1.1rem; margin-bottom: 6px;">3. Access Over-reach Gap</h4>
+            <p style="font-size: 0.9rem; color: #CBD5E1;">
+              The shared login holds <code>roles/bigquery.admin</code> bound at the project level, allowing read, modify, and DELETE control over all project datasets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Module 0 Findings -->
+    <div id="tab-m0" class="tab-content">
+      <div class="section-card">
+        <h2 class="section-title">🔍 Module 0 Discovery Steps ("See Everything")</h2>
+        <p class="section-desc">
+          Complete breakdown of all 5 readiness, discovery, sweep, identity, and audit steps conducted in Module 0.
+        </p>
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Module 0 Step</th>
+              <th>Action Performed</th>
+              <th>Live Findings & Empirical Results</th>
+              <th>Governance Gap Identified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Step 1: Readiness Check</strong></td>
+              <td>Verified 6 Google Cloud APIs & local CLI binaries</td>
+              <td><code>agents-cli</code> v1.1.0, <code>gcloud</code> 577.0.0, all 6 Cloud APIs enabled</td>
+              <td><span class="badge badge-ok">✅ Environment Ready</span></td>
+            </tr>
+            <tr>
+              <td><strong>Step 2: Catalog Inspection</strong></td>
+              <td>Queried Agent Registry in <code>us-west1</code> and <code>global</code></td>
+              <td>3 custom agents registered (Price Match, Customer Personalization, Markdown Strategy)</td>
+              <td><span class="badge badge-ok">Catalog Inspected</span></td>
+            </tr>
+            <tr>
+              <td><strong>Step 3: Runtime Sweep</strong></td>
+              <td>Swept Cloud Run services & Reasoning Engines</td>
+              <td>Discovered active Cloud Run service <code>promo-agent-shadow</code> missing from catalog</td>
+              <td><span class="badge badge-danger">Visibility Gap</span></td>
+            </tr>
+            <tr>
+              <td><strong>Step 4: Who's Reading Data</strong></td>
+              <td>Inspected service identities & BigQuery IAM</td>
+              <td>Both personalization and promo agents sign in as <code>novasmart-customer-sa</code></td>
+              <td><span class="badge badge-warn">Accountability Gap</span></td>
+            </tr>
+            <tr>
+              <td><strong>Step 5: Audit Log Analysis</strong></td>
+              <td>Queried BigQuery <code>data_access</code> audit logs</td>
+              <td>Logs record timestamps and SA emails, but NOT SQL row filters or customer IDs</td>
+              <td><span class="badge badge-danger">Audit Limit Gap</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: Module 1 Scorecard -->
+    <div id="tab-m1" class="tab-content">
+      <div class="section-card">
+        <h2 class="section-title">📊 Mission 1 Identity Controls Scorecard</h2>
+        <p class="section-desc">
+          Empirical scorecard evaluating NovaSmart's 5 target identity controls against current live infrastructure measurements.
+        </p>
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Mission 1 Control Area</th>
+              <th>Target Workload / Resource</th>
+              <th>Required Target State</th>
+              <th>Live Estate Measurement</th>
+              <th>Control Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Control 1: Catalog Visibility</strong></td>
+              <td><code>promo-agent-shadow</code></td>
+              <td>Registered Service in Agent Registry</td>
+              <td>0 custom services in us-central1</td>
+              <td><span class="badge badge-danger">❌ Not Registered (Step 1)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Control 2: Native Identity</strong></td>
+              <td>Customer Personalization Agent</td>
+              <td>Native Agent Identity (<code>AGENT_IDENTITY</code>)</td>
+              <td>Signs in as novasmart-customer-sa</td>
+              <td><span class="badge badge-danger">❌ Shared Identity (Step 3)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Control 3: Dedicated Identity</strong></td>
+              <td><code>promo-agent-shadow</code></td>
+              <td>Dedicated Service Account</td>
+              <td>Signs in as novasmart-customer-sa</td>
+              <td><span class="badge badge-danger">❌ Shared Identity (Step 3)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Control 4: IAM Right-Sizing</strong></td>
+              <td><code>novasmart-customer-sa</code></td>
+              <td>Strip project admin; dataset READER</td>
+              <td>Holds project-wide <code>roles/bigquery.admin</code></td>
+              <td><span class="badge badge-danger">❌ Unscoped Admin (Step 3)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Control 5: Access Cutoff</strong></td>
+              <td><code>promo-agent-shadow</code></td>
+              <td>No access path to customer_data</td>
+              <td>Retains access via project admin</td>
+              <td><span class="badge badge-danger">❌ Uncut Access (Step 4)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: Change Ledger & Audit Verification -->
+    <div id="tab-ledger" class="tab-content">
+      <div class="section-card">
+        <h2 class="section-title">📝 Session Change Ledger & Untouched Verification</h2>
+        <p class="section-desc">
+          Complete change ledger of all local files created during today's session, accompanied by live re-read verification that cloud IAM policies remain completely untouched.
+        </p>
+
+        <h3 style="color: var(--accent-cyan); font-size: 1.2rem; margin-top: 20px; margin-bottom: 12px;">Local Artifact Change Ledger</h3>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>What Changed</th>
+              <th>File Path</th>
+              <th>Timestamp (UTC)</th>
+              <th>Exact Undo Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Interactive Spider-Man Storybook HTML</td>
+              <td><code>/config/Desktop/Session1/index.html</code></td>
+              <td>2026-08-27 21:13:30 UTC</td>
+              <td><code>rm /config/Desktop/Session1/index.html</code></td>
+            </tr>
+            <tr>
+              <td>Storybook Artifact Copy</td>
+              <td><code>/config/.gemini/antigravity/brain/.../spiderman_storybook.html</code></td>
+              <td>2026-08-27 21:14:13 UTC</td>
+              <td><code>rm /config/.gemini/antigravity/brain/.../spiderman_storybook.html</code></td>
+            </tr>
+            <tr>
+              <td>Executive Summary Web App</td>
+              <td><code>/config/Desktop/Session1/governance_summary.html</code></td>
+              <td>2026-08-27 21:28:41 UTC</td>
+              <td><code>rm /config/Desktop/Session1/governance_summary.html</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="color: var(--accent-cyan); font-size: 1.2rem; margin-top: 28px; margin-bottom: 12px;">Live Re-Read Verification of Untouched Cloud IAM</h3>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Principal / Resource Checked</th>
+              <th>Target Policy Area</th>
+              <th>Live Re-Read Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>test-agent-caller</code></td>
+              <td>Project IAM bindings</td>
+              <td>0 bindings found in project policy</td>
+              <td><span class="badge badge-ok">✅ 100% Untouched</span></td>
+            </tr>
+            <tr>
+              <td><code>roles/aiplatform.user</code></td>
+              <td>Project IAM bindings</td>
+              <td>Same 8 member principals as baseline</td>
+              <td><span class="badge badge-ok">✅ 100% Untouched</span></td>
+            </tr>
+            <tr>
+              <td><code>antigravity-sa</code></td>
+              <td>Project IAM bindings</td>
+              <td>Same 29 roles as baseline</td>
+              <td><span class="badge badge-ok">✅ 100% Untouched</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>NovaSmart AI Platform & Security • Build with Google Track 2</div>
+    <div>Executive Audit & Architecture Visualizer • Session Summary</div>
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const targetContent = document.getElementById(tabId);
+      if (targetContent) {
+        targetContent.classList.add('active');
+      }
+
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

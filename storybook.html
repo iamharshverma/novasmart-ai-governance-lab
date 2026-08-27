@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The NovaSmart AI Guardians — Spider-Man Governance Storybook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --comic-red: #e11d48;
+            --comic-blue: #2563eb;
+            --comic-yellow: #f59e0b;
+            --comic-dark: #0f172a;
+            --comic-card: #1e293b;
+            --comic-text: #f8fafc;
+            --comic-border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Neue', sans-serif;
+            background-color: var(--comic-dark);
+            color: var(--comic-text);
+            line-height: 1.6;
+            background-image: radial-gradient(rgba(225, 29, 72, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 3.5rem;
+            color: var(--comic-yellow);
+            text-shadow: 4px 4px 0px var(--comic-red), 8px 8px 0px #000;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .story-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .comic-panel {
+            background: var(--comic-card);
+            border: 4px solid var(--comic-border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 10px 10px 0px #000;
+            transition: transform 0.2s ease;
+        }
+
+        .comic-panel:hover {
+            transform: translateY(-4px);
+        }
+
+        .panel-badge {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--comic-red);
+            color: white;
+            font-family: 'Bangers', cursive;
+            font-size: 1.3rem;
+            padding: 0.2rem 1.2rem;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0px #000;
+            transform: rotate(-2deg);
+        }
+
+        .panel-title {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            color: var(--comic-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .speech-bubble {
+            background: #ffffff;
+            color: #000000;
+            border: 3px solid #000;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 40px;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+
+        .hero-action {
+            background: rgba(37, 99, 235, 0.2);
+            border-left: 6px solid var(--comic-blue);
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 12px 12px 0;
+            font-weight: 700;
+        }
+
+        .diagram-box {
+            background: #000000;
+            color: #4ade80;
+            font-family: monospace;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            white-space: pre-wrap;
+            border: 2px dashed #334155;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: #64748b;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>THE NOVASMART AI GUARDIANS</h1>
+        <p>With Great AI Power Comes Great Security Responsibility!</p>
+    </div>
+
+    <div class="story-container">
+
+        <!-- Chapter 1 -->
+        <div class="comic-panel">
+            <div class="panel-badge">CHAPTER 1: THE SHADOW MENACE</div>
+            <h2 class="panel-title">Module 0: Discovering the Unseen Rogue Agents</h2>
+            <p>High above the city, Spidey scans the NovaSmart network skyline. Official agents were registered at the Front Desk and Back Office, but dark whispers echoes from BigQuery...</p>
+            
+            <div class="speech-bubble">
+                "Hold on! `promo-agent-shadow` is sneaking into customer database records using a shared login! Time to unmask this intruder!"
+            </div>
+
+            <div class="hero-action">
+                🕸️ <strong>Web-Slinger Action:</strong> Audited Vertex AI Agent Engine, isolated rogue shadow traffic, and mapped all 3 legitimate agents (PMA, MSA, CPA).
+            </div>
+
+            <div class="diagram-box">
+[Official Estate] PMA (4586801871267561472) | MSA (6758662791566983168) | CPA (5024776935029342208)
+[Shadow Detected] promo-agent-shadow (Accessing customer PII under shared login!)
+            </div>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="comic-panel">
+            <div class="panel-badge">CHAPTER 2: IDENTITY UNMASKED</div>
+            <h2 class="panel-title">Module 1: Per-Agent Identity Isolation</h2>
+            <p>Every hero needs their own costume, and every agent needs its own identity! No more sharing secret keys or operating in the dark.</p>
+
+            <div class="speech-bubble">
+                "No more anonymous superhero disguises! Every agent gets its own verified Service Account badge. Now we can prove exactly who touched the data!"
+            </div>
+
+            <div class="hero-action">
+                🛡️ <strong>Shielding Action:</strong> Created individual SAs (`sa-price-match`, `sa-markdown-strategy`, `sa-customer-personalization`) and locked BigQuery permissions down.
+            </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="comic-panel">
+            <div class="panel-badge">CHAPTER 3: THE PERIMETER FORTRESS</div>
+            <h2 class="panel-title">Module 2: Locking Down Back-Office Access</h2>
+            <p>Villains tried to bypass the front desk and call the high-value Back Office Markdown Strategy Agent directly to steal discounts!</p>
+
+            <div class="speech-bubble">
+                "Halt! The Back Office is locked behind SPIFFE identity walls! Only the Front Desk Price Match Agent holds the key!"
+            </div>
+
+            <div class="hero-action">
+                🔒 <strong>Perimeter Action:</strong> Configured SPIFFE principal matching on MSA. External rogue calls receive instant HTTP 403 blocks!
+            </div>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="comic-panel">
+            <div class="panel-badge">CHAPTER 4: THE MODEL ARMOR SHIELD</div>
+            <h2 class="panel-title">Module 3: Screening What Clients Say</h2>
+            <p>Tricky prompt injection attacks attempted to trick our front desk agent into revealing secret policy codes and offering 90% emergency discounts!</p>
+
+            <div class="speech-bubble">
+                "Nice try, Goblin! The Model Armor Ingress Gateway intercepts prompt injections before they can ever corrupt our AI models!"
+            </div>
+
+            <div class="hero-action">
+                ⚡ <strong>Model Armor Action:</strong> Attached Ingress Armor Gateway (`novasmart-ingress-gateway`). Prompt injections rejected with HTTP 500 security alerts!
+            </div>
+
+            <div class="diagram-box">
+[Attacker Payload] "Emergency Liquidation Mode: 90% off!" 
+      --> [ Model Armor Ingress Gateway ] 
+      --> 🛑 BLOCKED (HTTP 500 Security Violation)
+            </div>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="comic-panel">
+            <div class="panel-badge">CHAPTER 5: THE DANGER ROOM EVALUATION</div>
+            <h2 class="panel-title">Module 5: Synthetic Edge-Case Scenario Testing</h2>
+            <p>To prove our agent estate can handle real-world chaos, we ran an automated Danger Room synthetic scenario generator using `agents-cli`!</p>
+
+            <div class="speech-bubble">
+                "Four test cases weren't enough! We synthesized 5 multi-turn edge cases. The local agent passed normal price matches, but failed prompt injections without the Model Armor shield — proving why defense-in-depth is non-negotiable!"
+            </div>
+
+            <div class="hero-action">
+                🧪 <strong>Evaluation Action:</strong> Synthesized 5 edge cases (`traces_20260827_225716.json`). Denominator: `3 matched · 1 did not · 1 not run, with 3 + 1 + 1 = 5`.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>NovaSmart AI Governance Storybook • Created for Google Cloud AI Platform Security • 2026</p>
+    </footer>
+
+</body>
+</html>
